@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>خطّة لحفظ القرآن</title>
+<meta name="theme-color" content="#0d5c46" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<style>
+  :root{
+    --bg:#f5f0e0;
+    --card:#ffffff;
+    --ink:#2b2b28;
+    --muted:#7a756a;
+    --gold:#c9a24b;
+    --line:#e7dfc9;
+    --s1:#0d5c46; --s1-l:#e7f2ee;
+    --s2:#5b4b9e; --s2-l:#efecf9;
+    --s3:#b3436b; --s3-l:#fbeaf0;
+    --s4:#1f6fa8; --s4-l:#e9f3fa;
+    --s5:#a1631f; --s5-l:#faf0e2;
+    --s6:#2a7f7a; --s6-l:#e6f4f3;
+    --sf:#6b4a2b; --sf-l:#f3ece1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Tahoma","Geeza Pro","Arial",sans-serif;
+    padding-bottom:40px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  header{
+    background:linear-gradient(135deg,#0d5c46,#134f3e);
+    color:#fff;
+    padding:22px 18px 26px;
+    text-align:center;
+    border-bottom:4px solid var(--gold);
+    position:sticky; top:0; z-index:20;
+  }
+  header h1{margin:0 0 4px; font-size:20px;}
+  header p{margin:0; font-size:12.5px; opacity:.85;}
+  .progress-wrap{
+    max-width:520px; margin:16px auto 0; padding:0 18px;
+  }
+  .progress-bar-bg{
+    background:rgba(255,255,255,.25);
+    border-radius:20px; height:14px; overflow:hidden;
+  }
+  .progress-bar-fill{
+    background:var(--gold); height:100%; width:0%;
+    transition:width .4s ease;
+  }
+  .progress-label{font-size:12px; margin-top:6px; opacity:.9;}
+
+  main{max-width:560px; margin:0 auto; padding:16px;}
+
+  .stage{
+    margin-bottom:16px;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--card);
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .stage-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 16px; cursor:pointer; color:#fff;
+  }
+  .stage-head .title{font-size:15px; font-weight:bold;}
+  .stage-head .sub{font-size:11.5px; opacity:.9; margin-top:2px;}
+  .stage-head .chev{font-size:14px; transition:transform .25s;}
+  .stage.open .chev{transform:rotate(180deg);}
+  .stage-mini-progress{
+    height:5px; background:rgba(255,255,255,.35); border-radius:3px; margin-top:8px; overflow:hidden;
+  }
+  .stage-mini-fill{height:100%; background:#fff;}
+
+  .stage-body{display:none; padding:12px 14px 16px;}
+  .stage.open .stage-body{display:block;}
+
+  .juz-card{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-bottom:10px;
+    background:#fffdf7;
+  }
+  .juz-title{font-size:13.5px; font-weight:bold; margin-bottom:2px;}
+  .juz-range{font-size:11.5px; color:var(--muted); margin-bottom:8px;}
+  .group-label{font-size:11.5px; font-weight:bold; margin:8px 0 5px; color:var(--ink);}
+  .checks{display:flex; flex-wrap:wrap; gap:5px;}
+  .chk{
+    width:26px; height:26px;
+    border:1px solid var(--gold);
+    border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:var(--muted);
+    background:#fff; cursor:pointer; user-select:none;
+  }
+  .chk.done{background:var(--gold); color:#fff; border-color:var(--gold);}
+
+  .review-row{
+    margin-top:6px; padding-top:10px; border-top:1px dashed var(--line);
+  }
+
+  .final-block{
+    border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:#fffdf7;
+  }
+  .final-block .juz-title{margin-bottom:8px;}
+
+  footer{
+    max-width:560px; margin:20px auto 0; padding:0 16px; text-align:center;
+  }
+  .reset-btn{
+    background:none; border:1px solid #b33; color:#b33; padding:8px 16px;
+    border-radius:8px; font-size:12.5px; cursor:pointer;
+  }
+  .tip{font-size:11px; color:var(--muted); margin-top:10px; line-height:1.7;}
+  .notes-label{font-size:11.5px; font-weight:bold; margin:10px 0 5px; color:var(--ink);}
+  .notes-box{
+    width:100%; min-height:44px; resize:vertical;
+    border:1px solid var(--line); border-radius:8px; padding:6px 8px;
+    font-family:inherit; font-size:12px; color:var(--ink); background:#fff;
+  }
+  .reminder-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px;}
+  .reminder-row input[type="time"]{
+    border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:13px; font-family:inherit;
+  }
+  .reminder-btn{
+    background:var(--s1); color:#fff; border:none; padding:8px 14px;
+    border-radius:8px; font-size:12.5px; cursor:pointer;
+  }
+  .reminder-btn.off{background:#999;}
+  .reminder-status{font-size:11px; color:var(--muted); margin-top:8px; line-height:1.7;}
+  .celeb-overlay{
+    position:fixed; inset:0; background:rgba(20,20,15,.55);
+    display:flex; align-items:center; justify-content:center;
+    z-index:100; opacity:0; pointer-events:none; transition:opacity .3s ease;
+    padding:24px;
+  }
+  .celeb-overlay.show{ opacity:1; pointer-events:auto; }
+  .celeb-card{
+    background:linear-gradient(160deg,#fffdf7,#f5ecd6);
+    border:2px solid var(--gold);
+    border-radius:18px;
+    padding:28px 22px;
+    text-align:center;
+    max-width:340px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    transform:scale(.9); transition:transform .3s ease;
+  }
+  .celeb-overlay.show .celeb-card{ transform:scale(1); }
+  .celeb-card .celeb-text{
+    font-size:19px; font-weight:bold; color:#1f4a3a; line-height:1.9;
+  }
+  .celeb-card button{
+    margin-top:18px; background:var(--s1); color:#fff; border:none;
+    padding:9px 24px; border-radius:10px; font-size:13px; cursor:pointer;
+  }
+  .header-top-btns{
+    display:flex; justify-content:flex-end; gap:8px; margin-bottom:10px;
+  }
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4);
+    color:#fff; font-size:17px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(20,20,15,.55);
+    display:flex; align-items:flex-end; justify-content:center;
+    z-index:100; opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .modal-overlay.show{ opacity:1; pointer-events:auto; }
+  .modal-sheet{
+    background:var(--card); width:100%; max-width:520px;
+    border-radius:18px 18px 0 0; padding:20px 18px 26px;
+    transform:translateY(20px); transition:transform .25s ease;
+    max-height:80vh; overflow-y:auto;
+  }
+  .modal-overlay.show .modal-sheet{ transform:translateY(0); }
+  .modal-title{ font-size:16px; font-weight:bold; margin:0 0 14px; text-align:center; }
+  .modal-row{
+    display:flex; align-items:center; gap:12px;
+    padding:13px 10px; border-radius:10px; border:1px solid var(--line);
+    margin-bottom:9px; background:#fffdf7; text-decoration:none; color:var(--ink);
+    font-size:13.5px; cursor:pointer;
+  }
+  .modal-row .emoji{ font-size:18px; width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .modal-close-btn{
+    display:block; margin:14px auto 0; background:none; border:1px solid var(--line);
+    padding:8px 22px; border-radius:10px; font-size:12.5px; color:var(--muted); cursor:pointer;
+  }
+  header .verse{
+    font-size:13.5px; color:var(--gold); margin:2px 0 10px; font-weight:bold; line-height:1.9;
+  }
+  .about-text{
+    font-size:12.5px; line-height:1.9; color:var(--ink); text-align:right; margin-bottom:16px;
+  }
+  .plan-picker-box{
+    background:linear-gradient(135deg, var(--s1-l), var(--s3-l));
+    border:2px solid var(--gold); border-radius:16px;
+    padding:16px; margin-bottom:16px; text-align:center;
+  }
+  .plan-picker-title{
+    font-size:15px; font-weight:bold; color:var(--ink); margin-bottom:12px;
+  }
+  .plan-picker-buttons{
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .plan-pick-btn{
+    border:2px solid var(--line); border-radius:12px; background:#fffdf7;
+    padding:14px 16px; cursor:pointer; text-align:right;
+    transition: border-color .2s ease, background .2s ease;
+    font-family: inherit; display:flex; flex-direction:column; gap:5px;
+  }
+  .plan-pick-btn.active{ border-color:var(--gold); background:var(--card); box-shadow:0 0 0 2px var(--gold) inset; }
+  .pick-btn-title{ font-size:14.5px; font-weight:bold; color:var(--ink); }
+  .pick-btn-desc{ font-size:11.5px; color:var(--muted); line-height:1.7; }
+  .change-plan-btn{
+    background:none; border:none; color:var(--s1); font-size:13px; font-weight:bold;
+    padding:6px 0; margin-bottom:8px; cursor:pointer; font-family:inherit;
+  }
+</style>
+</head>
+<body>
+
+<div id="celebOverlay" class="celeb-overlay">
+  <div class="celeb-card">
+    <div class="celeb-text" id="celebText"></div>
+    <button id="celebCloseBtn">الحمد لله</button>
+  </div>
+</div>
+
+<div id="settingsOverlay" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-title">⚙️ الإعدادات</div>
+    <div class="modal-row" id="shareAppBtn"><span class="emoji">📤</span> مشاركة التطبيق</div>
+    <a class="modal-row" id="feedbackBtn" href="#" target="_blank" rel="noopener"><span class="emoji">💬</span> ملاحظات واقتراحات</a>
+    <button class="modal-close-btn" data-close="settingsOverlay">إغلاق</button>
+  </div>
+</div>
+
+<div id="reminderOverlay" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-title">⏰ تذكير يومي بالورد</div>
+    <div class="reminder-row">
+      <input type="time" id="reminderTime" value="20:00" />
+      <button class="reminder-btn" id="reminderToggleBtn">تفعيل التذكير</button>
+    </div>
+    <div class="reminder-status" id="reminderStatus">التذكير غير مفعّل حاليًا.</div>
+    <button class="modal-close-btn" data-close="reminderOverlay">إغلاق</button>
+  </div>
+</div>
+
+<div id="aboutOverlay" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-title">ℹ️ عن التطبيق</div>
+    <p class="about-text">
+      «خطّة لحفظ القرآن» تطبيق مجاني بسيط يساعدك على حفظ القرآن الكريم كاملًا خلال قرابة سنتين،
+      عن طريق متابعة يومية منظّمة للحفظ الجديد وتثبيت المحفوظ ومراجعته دوريًا، مع تتبّع تلقائي
+      لتقدّمك يُحفظ على جهازك مباشرة بدون حاجة لإنترنت. يمكنك اختيار خطة الحفظ حسب الأجزاء
+      أو حسب السور، وتفعيل تذكير يومي بالورد، وتدوين ملاحظاتك الخاصة على كل جزء أو سورة.
+      نسأل الله أن ينفع به كل من يستخدمه، وأن يكون سببًا في حفظ كتابه الكريم.
+    </p>
+    <div class="modal-title" style="margin-top:0;">📣 تابعونا</div>
+    <a class="modal-row" href="https://t.me/LytmaennaQalbi" target="_blank" rel="noopener"><span class="emoji"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="20" cy="20" r="20" fill="#29B6F6"/><path d="M9 20.4l19-7.6c1-.4 1.8.3 1.4 1.7l-3.3 15.6c-.3 1.2-1 1.5-2.1.9l-5.8-4.3-2.8 2.7c-.3.3-.6.5-1.1.5l.4-5.7 10.4-9.4c.4-.4-.1-.6-.7-.2L13.1 22l-5.5-1.7c-1.2-.4-1.2-1.2.4-1.9z" fill="#fff"/></svg></span> تيليجرام</a>
+    <a class="modal-row" href="https://www.facebook.com/profile.php?id=61554194634321" target="_blank" rel="noopener"><span class="emoji"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="20" cy="20" r="20" fill="#1877F2"/><path d="M22.5 32V21.6h3.5l.5-4h-4v-2.6c0-1.2.3-1.9 2-1.9h2.1V9.5c-.4-.1-1.6-.2-3-.2-3 0-5 1.8-5 5.1V17.6H15v4h3.6V32h3.9z" fill="#fff"/></svg></span> فيسبوك</a>
+    <a class="modal-row" href="https://www.instagram.com/lytmaenna_qalbi?igsh=MTg5b3JkYjQzamhhcw==" target="_blank" rel="noopener"><span class="emoji"><svg viewBox="0 0 40 40" width="26" height="26"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#FEDA75"/><stop offset="35%" stop-color="#D62976"/><stop offset="70%" stop-color="#962FBF"/><stop offset="100%" stop-color="#4F5BD5"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#igGrad)"/><rect x="11" y="11" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="20" cy="20" r="4.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="25.2" cy="14.8" r="1.2" fill="#fff"/></svg></span> إنستغرام</a>
+    <a class="modal-row" href="https://whatsapp.com/channel/0029VbAFi16EgGfDePtp3x1R" target="_blank" rel="noopener"><span class="emoji"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="20" cy="20" r="20" fill="#25D366"/><path d="M20 10.5a9.4 9.4 0 00-8.1 14.1L10.5 29.5l5-1.3a9.4 9.4 0 104.5-17.7zm0 17a7.5 7.5 0 01-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.6 7.6 0 1120 27.5z" fill="#fff"/><path d="M17.1 15.8c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.3 0-.4.1-.6l.4-.4c.1-.1.2-.3.2-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.9-2z" fill="#25D366"/></svg></span> قناة واتساب</a>
+    <a class="modal-row" href="https://youtube.com/channel/UCdQDXqR2udaPbu0GaDkt0hQ?si=EbK2AhR-ysE2k85C" target="_blank" rel="noopener"><span class="emoji"><svg viewBox="0 0 40 40" width="26" height="26"><rect x="2" y="9" width="36" height="22" rx="6" fill="#FF0000"/><path d="M17 15l9 5-9 5z" fill="#fff"/></svg></span> يوتيوب</a>
+    <button class="modal-close-btn" data-close="aboutOverlay">إغلاق</button>
+  </div>
+</div>
+
+<header>
+  <div class="header-top-btns">
+    <button class="icon-btn" id="reminderBtn" aria-label="تذكير يومي">⏰</button>
+    <button class="icon-btn" id="aboutBtn" aria-label="حول">ℹ️</button>
+    <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙️</button>
+  </div>
+  <h1>خطة لحفظ القرآن الكريم كاملًا</h1>
+  <p class="verse">﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾</p>
+</header>
+
+<main>
+  <div id="pickerScreen">
+    <div class="plan-picker-box">
+      <div class="plan-picker-title">اختر خطتك لتبدأ بها الحفظ:</div>
+      <div class="plan-picker-buttons">
+        <button class="plan-pick-btn" id="modeBtnSurah">
+          <span class="pick-btn-title">📚 بالسور</span>
+          <span class="pick-btn-desc">احفظ كل سورة على حدة بحسب طولها، مع تثبيت ومراجعة بعد كل جزء</span>
+        </button>
+        <button class="plan-pick-btn" id="modeBtnJuz">
+          <span class="pick-btn-title">📖 بالأجزاء</span>
+          <span class="pick-btn-desc">صفحة واحدة كل يوم بالتساوي على الثلاثين جزءًا، مع تثبيت ومراجعة دورية</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="planScreen" style="display:none;">
+    <button class="change-plan-btn" id="changePlanBtn">‹ تغيير الخطة</button>
+    <p id="planSubtitle">٣٠ جزءًا · ٧٨٨ يومًا · ٦ مراحل رئيسة + مرحلة ختامية</p>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="overallFill"></div></div>
+      <div class="progress-label" id="overallLabel">٠ / ٧٨٨ يومًا (٠٪)</div>
+    </div>
+    <div id="stagesContainer"></div>
+  </div>
+
+  <footer>
+    <button class="reset-btn" id="resetBtn">إعادة تعيين كل التقدّم</button>
+    <p class="tip">
+      التكرار: كرّر كل مقطع ثلاث مرات (قراءة، استرجاع نصفي، حفظ كامل) قبل الانتقال للمقطع التالي.<br/>
+      خصّص ١٠ دقائق يوميًا لمراجعة المحفوظ السابق، ولا تكتفِ بمقطع اليوم وحده.
+    </p>
+  </footer>
+</main>
+
+<script>
+/* ============ DATA ============ */
+const juzList = [
+ {n:1,  from:"الفاتحة",        to:"البقرة (٢:١٤١)"},
+ {n:2,  from:"البقرة (٢:١٤٢)", to:"البقرة (٢:٢٥٢)"},
+ {n:3,  from:"البقرة (٢:٢٥٣)", to:"آل عمران (٣:٩٢)"},
+ {n:4,  from:"آل عمران (٣:٩٣)",to:"النساء (٤:٢٣)"},
+ {n:5,  from:"النساء (٤:٢٤)",  to:"النساء (٤:١٤٧)"},
+ {n:6,  from:"النساء (٤:١٤٨)", to:"المائدة (٥:٨١)"},
+ {n:7,  from:"المائدة (٥:٨٢)", to:"الأنعام (٦:١١٠)"},
+ {n:8,  from:"الأنعام (٦:١١١)",to:"الأعراف (٧:٨٧)"},
+ {n:9,  from:"الأعراف (٧:٨٨)", to:"الأنفال (٨:٤٠)"},
+ {n:10, from:"الأنفال (٨:٤١)", to:"التوبة (٩:٩٢)"},
+ {n:11, from:"التوبة (٩:٩٣)",  to:"هود (١١:٥)"},
+ {n:12, from:"هود (١١:٦)",     to:"يوسف (١٢:٥٢)"},
+ {n:13, from:"يوسف (١٢:٥٣)",   to:"إبراهيم (١٤)"},
+ {n:14, from:"الحجر (١٥)",     to:"النحل (١٦)"},
+ {n:15, from:"الإسراء (١٧)",   to:"الكهف (١٨:٧٤)"},
+ {n:16, from:"الكهف (١٨:٧٥)",  to:"طه (٢٠)"},
+ {n:17, from:"الأنبياء (٢١)",  to:"الحج (٢٢)"},
+ {n:18, from:"المؤمنون (٢٣)",  to:"الفرقان (٢٥:٢٠)"},
+ {n:19, from:"الفرقان (٢٥:٢١)",to:"النمل (٢٧:٥٥)"},
+ {n:20, from:"النمل (٢٧:٥٦)",  to:"العنكبوت (٢٩:٤٥)"},
+ {n:21, from:"العنكبوت (٢٩:٤٦)",to:"الأحزاب (٣٣:٣٠)"},
+ {n:22, from:"الأحزاب (٣٣:٣١)",to:"يس (٣٦:٢٧)"},
+ {n:23, from:"يس (٣٦:٢٨)",     to:"الزمر (٣٩:٣١)"},
+ {n:24, from:"الزمر (٣٩:٣٢)",  to:"فصلت (٤١:٤٦)"},
+ {n:25, from:"فصلت (٤١:٤٧)",   to:"الجاثية (٤٥)"},
+ {n:26, from:"الأحقاف (٤٦)",   to:"الذاريات (٥١:٣٠)"},
+ {n:27, from:"الذاريات (٥١:٣١)",to:"الحديد (٥٧)"},
+ {n:28, from:"المجادلة (٥٨)",  to:"التحريم (٦٦)"},
+ {n:29, from:"الملك (٦٧)",     to:"المرسلات (٧٧)"},
+ {n:30, from:"النبأ (٧٨)",     to:"الناس (١١٤)"},
+];
+
+const surahList = [
+  {n:1, name:"الفاتحة", pages:1},
+  {n:2, name:"البقرة", pages:48},
+  {n:3, name:"آل عمران", pages:27},
+  {n:4, name:"النساء", pages:29},
+  {n:5, name:"المائدة", pages:22},
+  {n:6, name:"الأنعام", pages:23},
+  {n:7, name:"الأعراف", pages:26},
+  {n:8, name:"الأنفال", pages:10},
+  {n:9, name:"التوبة", pages:21},
+  {n:10, name:"يونس", pages:13},
+  {n:11, name:"هود", pages:14},
+  {n:12, name:"يوسف", pages:14},
+  {n:13, name:"الرعد", pages:6},
+  {n:14, name:"إبراهيم", pages:7},
+  {n:15, name:"الحجر", pages:5},
+  {n:16, name:"النحل", pages:15},
+  {n:17, name:"الإسراء", pages:11},
+  {n:18, name:"الكهف", pages:12},
+  {n:19, name:"مريم", pages:7},
+  {n:20, name:"طه", pages:10},
+  {n:21, name:"الأنبياء", pages:10},
+  {n:22, name:"الحج", pages:10},
+  {n:23, name:"المؤمنون", pages:8},
+  {n:24, name:"النور", pages:9},
+  {n:25, name:"الفرقان", pages:8},
+  {n:26, name:"الشعراء", pages:10},
+  {n:27, name:"النمل", pages:8},
+  {n:28, name:"القصص", pages:11},
+  {n:29, name:"العنكبوت", pages:8},
+  {n:30, name:"الروم", pages:7},
+  {n:31, name:"لقمان", pages:4},
+  {n:32, name:"السجدة", pages:3},
+  {n:33, name:"الأحزاب", pages:10},
+  {n:34, name:"سبأ", pages:6},
+  {n:35, name:"فاطر", pages:6},
+  {n:36, name:"يس", pages:6},
+  {n:37, name:"الصافات", pages:7},
+  {n:38, name:"ص", pages:5},
+  {n:39, name:"الزمر", pages:9},
+  {n:40, name:"غافر", pages:10},
+  {n:41, name:"فصلت", pages:6},
+  {n:42, name:"الشورى", pages:6},
+  {n:43, name:"الزخرف", pages:7},
+  {n:44, name:"الدخان", pages:3},
+  {n:45, name:"الجاثية", pages:3},
+  {n:46, name:"الأحقاف", pages:5},
+  {n:47, name:"محمد", pages:4},
+  {n:48, name:"الفتح", pages:4},
+  {n:49, name:"الحجرات", pages:3},
+  {n:50, name:"ق", pages:2},
+  {n:51, name:"الذاريات", pages:3},
+  {n:52, name:"الطور", pages:3},
+  {n:53, name:"النجم", pages:2},
+  {n:54, name:"القمر", pages:3},
+  {n:55, name:"الرحمن", pages:3},
+  {n:56, name:"الواقعة", pages:3},
+  {n:57, name:"الحديد", pages:5},
+  {n:58, name:"المجادلة", pages:3},
+  {n:59, name:"الحشر", pages:4},
+  {n:60, name:"الممتحنة", pages:2},
+  {n:61, name:"الصف", pages:2},
+  {n:62, name:"الجمعة", pages:1},
+  {n:63, name:"المنافقون", pages:2},
+  {n:64, name:"التغابن", pages:2},
+  {n:65, name:"الطلاق", pages:2},
+  {n:66, name:"التحريم", pages:2},
+  {n:67, name:"الملك", pages:2},
+  {n:68, name:"القلم", pages:2},
+  {n:69, name:"الحاقة", pages:2},
+  {n:70, name:"المعارج", pages:2},
+  {n:71, name:"نوح", pages:2},
+  {n:72, name:"الجن", pages:2},
+  {n:73, name:"المزمل", pages:1},
+  {n:74, name:"المدثر", pages:2},
+  {n:75, name:"القيامة", pages:1},
+  {n:76, name:"الإنسان", pages:2},
+  {n:77, name:"المرسلات", pages:2},
+  {n:78, name:"النبأ", pages:1},
+  {n:79, name:"النازعات", pages:2},
+  {n:80, name:"عبس", pages:1},
+  {n:81, name:"التكوير", pages:1},
+  {n:82, name:"الانفطار", pages:1},
+  {n:83, name:"المطففين", pages:2},
+  {n:84, name:"الانشقاق", pages:1},
+  {n:85, name:"البروج", pages:1},
+  {n:86, name:"الطارق", pages:1},
+  {n:87, name:"الأعلى", pages:1},
+  {n:88, name:"الغاشية", pages:1},
+  {n:89, name:"الفجر", pages:1},
+  {n:90, name:"البلد", pages:1},
+  {n:91, name:"الشمس", pages:1},
+  {n:92, name:"الليل", pages:1},
+  {n:93, name:"الضحى", pages:1},
+  {n:94, name:"الشرح", pages:1},
+  {n:95, name:"التين", pages:1},
+  {n:96, name:"العلق", pages:1},
+  {n:97, name:"القدر", pages:1},
+  {n:98, name:"البينة", pages:1},
+  {n:99, name:"الزلزلة", pages:1},
+  {n:100, name:"العاديات", pages:1},
+  {n:101, name:"القارعة", pages:1},
+  {n:102, name:"التكاثر", pages:1},
+  {n:103, name:"العصر", pages:1},
+  {n:104, name:"الهمزة", pages:1},
+  {n:105, name:"الفيل", pages:1},
+  {n:106, name:"قريش", pages:1},
+  {n:107, name:"الماعون", pages:1},
+  {n:108, name:"الكوثر", pages:1},
+  {n:109, name:"الكافرون", pages:1},
+  {n:110, name:"النصر", pages:1},
+  {n:111, name:"المسد", pages:1},
+  {n:112, name:"الاخلاص", pages:1},
+  {n:113, name:"الفلق", pages:1},
+  {n:114, name:"الناس", pages:1},
+];
+// Balanced grouping of the 114 surahs into 6 roughly-equal stages (by total day count)
+const surahGroupBoundaries = [5, 11, 22, 36, 59, 114]; // last surah number in each group
+const NEW_DAYS = 20;   // حفظ جديد (بوضع الأجزاء)
+const CONS_DAYS = 3;   // تثبيت الجزء
+const REVIEW_DAYS = 7; // تثبيت ومراجعة شاملة بعد كل ٥ أجزاء
+
+const stageThemes = ["s1","s2","s3","s4","s5","s6"];
+const stages = [];
+for(let s=0; s<6; s++){
+  stages.push({
+    id: "s"+(s+1),
+    theme: stageThemes[s],
+    title: "المرحلة " + arNum(s+1) + " — الأجزاء " + arNum(s*5+1) + " إلى " + arNum(s*5+5),
+    juz: juzList.slice(s*5, s*5+5)
+  });
+}
+
+const finalBlocks = [
+  {id:"fb1", label:"مراجعة الأجزاء ١ إلى ٨"},
+  {id:"fb2", label:"مراجعة الأجزاء ٩ إلى ١٦"},
+  {id:"fb3", label:"مراجعة الأجزاء ١٧ إلى ٢٣"},
+  {id:"fb4", label:"مراجعة الأجزاء ٢٤ إلى ٣٠ + ختمة كاملة متصلة"},
+];
+
+const surahGroups = [];
+{
+  let startIdx = 0;
+  surahGroupBoundaries.forEach((lastN, idx)=>{
+    const groupSurahs = surahList.filter(s => s.n > (idx===0?0:surahGroupBoundaries[idx-1]) && s.n <= lastN);
+    surahGroups.push({
+      id: "sg"+(idx+1),
+      theme: stageThemes[idx],
+      title: "المجموعة " + arNum(idx+1) + " — سورة " + groupSurahs[0].name + " إلى سورة " + groupSurahs[groupSurahs.length-1].name,
+      surahs: groupSurahs
+    });
+  });
+}
+const surahByN = {};
+surahList.forEach(s=> surahByN[s.n] = s);
+function groupIdForSurah(n){
+  const idx = surahGroupBoundaries.findIndex(b => n <= b);
+  return "sg" + (idx + 1);
+}
+
+// From An-Naba (78) to An-Nas (114) is exactly Juz 30 in the real mus-haf.
+// From Al-Infitar (82) onward, several very short surahs share a single
+// physical page, so they're memorized together as one day each.
+const TAIL_GROUPS = [
+  {label:"الانفطار والمطففين", ns:[82,83]},
+  {label:"الانشقاق", ns:[84]},
+  {label:"البروج", ns:[85]},
+  {label:"الطارق والأعلى", ns:[86,87]},
+  {label:"الغاشية والفجر", ns:[88,89]},
+  {label:"البلد والشمس والليل", ns:[90,91,92]},
+  {label:"الضحى والشرح", ns:[93,94]},
+  {label:"التين والعلق", ns:[95,96]},
+  {label:"القدر والبينة", ns:[97,98]},
+  {label:"الزلزلة والعاديات والقارعة والتكاثر", ns:[99,100,101,102]},
+  {label:"العصر والهمزة والفيل", ns:[103,104,105]},
+  {label:"قريش والماعون والكوثر", ns:[106,107,108]},
+  {label:"الكافرون والنصر والمسد", ns:[109,110,111]},
+  {label:"الإخلاص والفلق والناس", ns:[112,113,114]},
+];
+
+// Build the ordered render plan for surah mode: surah cards interleaved with
+// a 3-day consolidation block after every 20 accumulated pages (a real "juz"),
+// plus a 7-day review block after every 5th such consolidation — exactly like
+// the juz plan. Juz 30 (An-Naba to An-Nas) is handled as a single block with
+// one consolidation at the very end, right after An-Nas.
+const surahRenderPlan = []; // flat list of {type:'surah'|'surahgroup'|'juzcons'|'review', groupId, ...}
+{
+  let runningPages = 0;
+  let juzCount = 0;
+  for(let n=1; n<=77; n++){
+    const s = surahByN[n];
+    const gid = groupIdForSurah(n);
+    surahRenderPlan.push({type:"surah", groupId:gid, data:s});
+    runningPages += s.pages;
+    while(runningPages >= NEW_DAYS){
+      runningPages -= NEW_DAYS;
+      juzCount++;
+      surahRenderPlan.push({type:"juzcons", groupId:gid, index:juzCount});
+      if(juzCount % 5 === 0){
+        surahRenderPlan.push({type:"review", groupId:gid, index:juzCount/5});
+      }
+    }
+  }
+  // An-Naba to At-Takwir (78-81): still individual, part of Juz 30, no checkpoint yet
+  for(let n=78; n<=81; n++){
+    surahRenderPlan.push({type:"surah", groupId:groupIdForSurah(n), data:surahByN[n]});
+  }
+  // Al-Infitar to An-Nas (82-114): grouped memorization days
+  TAIL_GROUPS.forEach((g, idx)=>{
+    surahRenderPlan.push({type:"surahgroup", groupId:groupIdForSurah(114), label:g.label, ns:g.ns, key:"surtail"+idx});
+  });
+  // Consolidation for Juz 30, right after finishing An-Nas — plus the 6th review
+  juzCount++; // = 30
+  surahRenderPlan.push({type:"juzcons", groupId:groupIdForSurah(114), index:juzCount});
+  if(juzCount % 5 === 0){
+    surahRenderPlan.push({type:"review", groupId:groupIdForSurah(114), index:juzCount/5});
+  }
+}
+function surahPlanItemsForGroup(groupId){
+  return surahRenderPlan.filter(it => it.groupId === groupId);
+}
+
+const PLAN_MODE_KEY = "hifz_plan_mode";
+let planMode = null; // always start at the plan-picker screen when the app opens
+
+function arNum(n){
+  const d=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  return String(n).split("").map(c=>d[c]||c).join("");
+}
+
+/* ============ STATE ============ */
+const STORAGE_KEY = "hifz_quran_progress_v1";
+let state = {};
+try{ state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }catch(e){ state = {}; }
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+function isDone(key){ return !!state[key]; }
+function toggle(key, el){
+  state[key] = !state[key];
+  el.classList.toggle("done", state[key]);
+  saveState();
+  updateProgress();
+  checkCelebrations();
+}
+
+/* ============ RENDER ============ */
+const container = document.getElementById("stagesContainer");
+
+function makeCheckRow(prefix, count, doneCallback){
+  const wrap = document.createElement("div");
+  wrap.className = "checks";
+  for(let i=1;i<=count;i++){
+    const key = prefix + "-" + i;
+    const box = document.createElement("div");
+    box.className = "chk" + (isDone(key) ? " done" : "");
+    box.textContent = arNum(i);
+    box.addEventListener("click", ()=> { toggle(key, box); if(doneCallback) doneCallback(); });
+    wrap.appendChild(box);
+  }
+  return wrap;
+}
+
+function makeNotesBox(notesKey){
+  const notesLabel = document.createElement("div");
+  notesLabel.className = "notes-label";
+  notesLabel.textContent = "ملاحظات";
+
+  const notesBox = document.createElement("textarea");
+  notesBox.className = "notes-box";
+  notesBox.placeholder = "مواضع تشابه، أخطاء متكررة، آيات تحتاج تركيزًا أكثر...";
+  notesBox.value = state[notesKey] || "";
+  let notesTimer;
+  notesBox.addEventListener("input", ()=>{
+    clearTimeout(notesTimer);
+    notesTimer = setTimeout(()=>{
+      state[notesKey] = notesBox.value;
+      saveState();
+    }, 400);
+  });
+  const frag = document.createDocumentFragment();
+  frag.appendChild(notesLabel);
+  frag.appendChild(notesBox);
+  return frag;
+}
+
+function renderJuzMode(){
+  stages.forEach(stage=>{
+    const el = document.createElement("div");
+    el.className = "stage";
+    el.id = stage.id;
+
+    const head = document.createElement("div");
+    head.className = "stage-head";
+    head.style.background = `var(--${stage.theme})`;
+    head.innerHTML = `
+      <div>
+        <div class="title">${stage.title}</div>
+        <div class="sub" id="${stage.id}-sub"></div>
+        <div class="stage-mini-progress"><div class="stage-mini-fill" id="${stage.id}-mini" style="width:0%"></div></div>
+      </div>
+      <div class="chev">▾</div>
+    `;
+    head.addEventListener("click", ()=> el.classList.toggle("open"));
+    el.appendChild(head);
+
+    const body = document.createElement("div");
+    body.className = "stage-body";
+
+    stage.juz.forEach(j=>{
+      const card = document.createElement("div");
+      card.className = "juz-card";
+      card.innerHTML = `
+        <div class="juz-title">الجزء ${arNum(j.n)}</div>
+        <div class="juz-range">من ${j.from} — إلى ${j.to}</div>
+        <div class="group-label">حفظ جديد (صفحة واحدة/يوم)</div>
+      `;
+      card.appendChild(makeCheckRow("j"+j.n+"-new", NEW_DAYS));
+      const consLabel = document.createElement("div");
+      consLabel.className = "group-label";
+      consLabel.textContent = "تثبيت الجزء (تسميع كامل/يوم)";
+      card.appendChild(consLabel);
+      card.appendChild(makeCheckRow("j"+j.n+"-cons", CONS_DAYS));
+      card.appendChild(makeNotesBox("j"+j.n+"-notes"));
+      body.appendChild(card);
+    });
+
+    const reviewWrap = document.createElement("div");
+    reviewWrap.className = "review-row";
+    reviewWrap.innerHTML = `<div class="group-label">تثبيت ومراجعة شاملة للأجزاء ${arNum(stage.juz[0].n)}-${arNum(stage.juz[4].n)}</div>`;
+    reviewWrap.appendChild(makeCheckRow(stage.id+"-review", REVIEW_DAYS));
+    body.appendChild(reviewWrap);
+
+    el.appendChild(body);
+    container.appendChild(el);
+  });
+}
+
+function renderSurahMode(){
+  surahGroups.forEach(group=>{
+    const el = document.createElement("div");
+    el.className = "stage";
+    el.id = group.id;
+
+    const head = document.createElement("div");
+    head.className = "stage-head";
+    head.style.background = `var(--${group.theme})`;
+    head.innerHTML = `
+      <div>
+        <div class="title">${group.title}</div>
+        <div class="sub" id="${group.id}-sub"></div>
+        <div class="stage-mini-progress"><div class="stage-mini-fill" id="${group.id}-mini" style="width:0%"></div></div>
+      </div>
+      <div class="chev">▾</div>
+    `;
+    head.addEventListener("click", ()=> el.classList.toggle("open"));
+    el.appendChild(head);
+
+    const body = document.createElement("div");
+    body.className = "stage-body";
+
+    surahPlanItemsForGroup(group.id).forEach(item=>{
+      if(item.type === "surah"){
+        const s = item.data;
+        const card = document.createElement("div");
+        card.className = "juz-card";
+        card.innerHTML = `
+          <div class="juz-title">سورة ${s.name}</div>
+          <div class="juz-range">${arNum(s.pages)} ${s.pages===1?"صفحة":"صفحات"}</div>
+          <div class="group-label">حفظ جديد (صفحة واحدة/يوم)</div>
+        `;
+        card.appendChild(makeCheckRow("sur"+s.n+"-new", s.pages));
+        card.appendChild(makeNotesBox("sur"+s.n+"-notes"));
+        body.appendChild(card);
+      } else if(item.type === "surahgroup"){
+        const card = document.createElement("div");
+        card.className = "juz-card";
+        card.innerHTML = `
+          <div class="juz-title">سور ${item.label}</div>
+          <div class="juz-range">يوم حفظ واحد</div>
+          <div class="group-label">حفظ جديد</div>
+        `;
+        card.appendChild(makeCheckRow(item.key, 1));
+        card.appendChild(makeNotesBox(item.key+"-notes"));
+        body.appendChild(card);
+      } else if(item.type === "juzcons"){
+        const consWrap = document.createElement("div");
+        consWrap.className = "review-row";
+        consWrap.innerHTML = `<div class="group-label">تثبيت الجزء ${arNum(item.index)} (تسميع كامل/يوم)</div>`;
+        consWrap.appendChild(makeCheckRow("surjuz"+item.index+"-cons", CONS_DAYS));
+        body.appendChild(consWrap);
+      } else if(item.type === "review"){
+        const reviewWrap = document.createElement("div");
+        reviewWrap.className = "review-row";
+        reviewWrap.innerHTML = `<div class="group-label">تثبيت ومراجعة شاملة للأجزاء ${arNum((item.index-1)*5+1)}-${arNum(item.index*5)}</div>`;
+        reviewWrap.appendChild(makeCheckRow("surreview"+item.index, REVIEW_DAYS));
+        body.appendChild(reviewWrap);
+      }
+    });
+
+    el.appendChild(body);
+    container.appendChild(el);
+  });
+}
+
+function renderFinalStage(){
+  const finalEl = document.createElement("div");
+  finalEl.className = "stage";
+  finalEl.id = "sf";
+  const finalHead = document.createElement("div");
+  finalHead.className = "stage-head";
+  finalHead.style.background = "var(--sf)";
+  finalHead.innerHTML = `
+    <div>
+      <div class="title">المرحلة الختامية — المراجعة الشاملة للقرآن كاملًا</div>
+      <div class="sub" id="sf-sub"></div>
+      <div class="stage-mini-progress"><div class="stage-mini-fill" id="sf-mini" style="width:0%"></div></div>
+    </div>
+    <div class="chev">▾</div>
+  `;
+  finalHead.addEventListener("click", ()=> finalEl.classList.toggle("open"));
+  finalEl.appendChild(finalHead);
+
+  const finalBody = document.createElement("div");
+  finalBody.className = "stage-body";
+  finalBlocks.forEach(fb=>{
+    const card = document.createElement("div");
+    card.className = "final-block";
+    card.innerHTML = `<div class="juz-title">${fb.label}</div>`;
+    card.appendChild(makeCheckRow(fb.id, 14));
+    finalBody.appendChild(card);
+  });
+  finalEl.appendChild(finalBody);
+  container.appendChild(finalEl);
+}
+
+function renderActiveMode(){
+  container.innerHTML = "";
+  if(!planMode) return; // no plan chosen yet — wait for the user to pick one
+  if(planMode === "surah"){
+    renderSurahMode();
+  } else {
+    renderJuzMode();
+  }
+  renderFinalStage();
+  // stages start closed; the user opens the one they want
+}
+
+/* ============ PROGRESS ============ */
+const TOTAL_DAYS_JUZ = 6*(5*(NEW_DAYS+CONS_DAYS)+REVIEW_DAYS) + finalBlocks.length*14; // 788
+const TOTAL_DAYS_SURAH = surahRenderPlan.reduce((sum,item)=>{
+  if(item.type === "surah") return sum + item.data.pages;
+  if(item.type === "surahgroup") return sum + 1;
+  if(item.type === "juzcons") return sum + CONS_DAYS;
+  if(item.type === "review") return sum + REVIEW_DAYS;
+  return sum;
+}, 0) + finalBlocks.length*14;
+
+function countStageDone(stage){
+  let done=0, total=0;
+  stage.juz.forEach(j=>{
+    for(let i=1;i<=NEW_DAYS;i++){ total++; if(isDone("j"+j.n+"-new-"+i)) done++; }
+    for(let i=1;i<=CONS_DAYS;i++){ total++; if(isDone("j"+j.n+"-cons-"+i)) done++; }
+  });
+  for(let i=1;i<=REVIEW_DAYS;i++){ total++; if(isDone(stage.id+"-review-"+i)) done++; }
+  return {done, total};
+}
+
+function countSurahGroupDone(group){
+  let done=0, total=0;
+  surahPlanItemsForGroup(group.id).forEach(item=>{
+    if(item.type === "surah"){
+      const s = item.data;
+      for(let i=1;i<=s.pages;i++){ total++; if(isDone("sur"+s.n+"-new-"+i)) done++; }
+    } else if(item.type === "surahgroup"){
+      total++; if(isDone(item.key+"-1")) done++;
+    } else if(item.type === "juzcons"){
+      for(let i=1;i<=CONS_DAYS;i++){ total++; if(isDone("surjuz"+item.index+"-cons-"+i)) done++; }
+    } else if(item.type === "review"){
+      for(let i=1;i<=REVIEW_DAYS;i++){ total++; if(isDone("surreview"+item.index+"-"+i)) done++; }
+    }
+  });
+  return {done, total};
+}
+
+function countFinalDone(){
+  let done=0, total=0;
+  finalBlocks.forEach(fb=>{
+    for(let i=1;i<=14;i++){ total++; if(isDone(fb.id+"-"+i)) done++; }
+  });
+  return {done, total};
+}
+
+function updateProgress(){
+  const subtitleEl0 = document.getElementById("planSubtitle");
+  if(!planMode){
+    if(subtitleEl0) subtitleEl0.textContent = "اختر إحدى الخطتين أدناه لتبدأ رحلة حفظك";
+    document.getElementById("overallFill").style.width = "0%";
+    document.getElementById("overallLabel").textContent = "لم تبدأ الخطة بعد";
+    return;
+  }
+  let grandDone = 0;
+  const groups = planMode === "surah" ? surahGroups : stages;
+  const counter = planMode === "surah" ? countSurahGroupDone : countStageDone;
+
+  groups.forEach(g=>{
+    const {done,total} = counter(g);
+    const subEl = document.getElementById(g.id+"-sub");
+    const miniEl = document.getElementById(g.id+"-mini");
+    if(subEl) subEl.textContent = `${arNum(done)} / ${arNum(total)} يومًا`;
+    if(miniEl) miniEl.style.width = (total? (done/total*100):0) + "%";
+    grandDone += done;
+  });
+
+  const {done: fDone, total: fTotal} = countFinalDone();
+  const sfSub = document.getElementById("sf-sub");
+  const sfMini = document.getElementById("sf-mini");
+  if(sfSub) sfSub.textContent = `${arNum(fDone)} / ${arNum(fTotal)} يومًا`;
+  if(sfMini) sfMini.style.width = (fTotal? (fDone/fTotal*100):0) + "%";
+  grandDone += fDone;
+
+  const totalDays = planMode === "surah" ? TOTAL_DAYS_SURAH : TOTAL_DAYS_JUZ;
+  const pct = Math.round((grandDone/totalDays)*100);
+  document.getElementById("overallFill").style.width = pct + "%";
+  document.getElementById("overallLabel").textContent = `${arNum(grandDone)} / ${arNum(totalDays)} يومًا (${arNum(pct)}٪)`;
+
+  const subtitleEl = document.getElementById("planSubtitle");
+  if(subtitleEl){
+    subtitleEl.textContent = planMode === "surah"
+      ? `١١٤ سورة · ${arNum(TOTAL_DAYS_SURAH)} يومًا · ٦ مجموعات + مرحلة ختامية`
+      : `٣٠ جزءًا · ٧٨٨ يومًا · ٦ مراحل رئيسة + مرحلة ختامية`;
+  }
+}
+
+function updateScreens(){
+  const pickerScreen = document.getElementById("pickerScreen");
+  const planScreen = document.getElementById("planScreen");
+  if(planMode){
+    pickerScreen.style.display = "none";
+    planScreen.style.display = "";
+  } else {
+    pickerScreen.style.display = "";
+    planScreen.style.display = "none";
+  }
+}
+
+function switchPlanMode(mode){
+  if(mode === planMode) return;
+  planMode = mode;
+  updateModeButtons();
+  renderActiveMode();
+  updateProgress();
+  updateScreens();
+}
+
+function updateModeButtons(){
+  document.getElementById("modeBtnJuz").classList.toggle("active", planMode==="juz");
+  document.getElementById("modeBtnSurah").classList.toggle("active", planMode==="surah");
+}
+
+document.getElementById("modeBtnJuz").addEventListener("click", ()=> switchPlanMode("juz"));
+document.getElementById("modeBtnSurah").addEventListener("click", ()=> switchPlanMode("surah"));
+document.getElementById("changePlanBtn").addEventListener("click", ()=>{
+  planMode = null;
+  updateModeButtons();
+  updateScreens();
+});
+
+updateModeButtons();
+renderActiveMode();
+updateProgress();
+updateScreens();
+if(!planMode){
+  const subtitleEl0 = document.getElementById("planSubtitle");
+  if(subtitleEl0) subtitleEl0.textContent = "اختر إحدى الخطتين أدناه لتبدأ رحلة حفظك";
+}
+
+/* ============ SETTINGS / ABOUT MODALS ============ */
+const FEEDBACK_WHATSAPP = "963981374689";
+
+document.getElementById("feedbackBtn").href =
+  "https://wa.me/" + FEEDBACK_WHATSAPP + "?text=" + encodeURIComponent("ملاحظاتي على تطبيق خطّة لحفظ القرآن: ");
+
+const APK_FILENAME = "خطة-لحفظ-القرآن.apk";
+let cachedApkFile = null;
+fetch("./app.apk", { cache: "no-store" })
+  .then(res => { if(res.ok) return res.blob(); throw new Error("apk not found"); })
+  .then(blob => { cachedApkFile = new File([blob], APK_FILENAME, { type: "application/vnd.android.package-archive" }); })
+  .catch(()=>{ /* app.apk not uploaded yet — link-sharing fallback will be used */ });
+
+function openModal(id){ document.getElementById(id).classList.add("show"); }
+function closeModal(id){ document.getElementById(id).classList.remove("show"); }
+
+document.getElementById("settingsBtn").addEventListener("click", ()=> openModal("settingsOverlay"));
+document.getElementById("aboutBtn").addEventListener("click", ()=> openModal("aboutOverlay"));
+document.getElementById("reminderBtn").addEventListener("click", ()=> openModal("reminderOverlay"));
+document.querySelectorAll("[data-close]").forEach(btn=>{
+  btn.addEventListener("click", ()=> closeModal(btn.getAttribute("data-close")));
+});
+document.querySelectorAll(".modal-overlay").forEach(ov=>{
+  ov.addEventListener("click", (e)=>{ if(e.target === ov) ov.classList.remove("show"); });
+});
+
+// Browsers/Android treat .apk as a "dangerous" file type and refuse to share it
+// through the native Web Share sheet (navigator.canShare returns false for it).
+// So instead: download the file straight to the device with one tap, then tell
+// the person to attach it manually as a document in WhatsApp/Telegram — that part
+// always works.
+document.getElementById("shareAppBtn").addEventListener("click", ()=>{
+  const url = cachedApkFile ? URL.createObjectURL(cachedApkFile) : "./app.apk";
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = APK_FILENAME;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  closeModal("settingsOverlay");
+  showCelebration("تم تحميل ملف التطبيق 📥\nافتح واتساب/تيليجرام واختر «إرفاق ملف» ثم اختر الملف من مجلد التنزيلات لإرساله لأي شخص.");
+});
+
+/* ============ CELEBRATIONS ============ */
+const celebOverlay = document.getElementById("celebOverlay");
+const celebText = document.getElementById("celebText");
+document.getElementById("celebCloseBtn").addEventListener("click", ()=>{
+  celebOverlay.classList.remove("show");
+});
+
+function showCelebration(msg){
+  celebText.textContent = msg;
+  celebOverlay.classList.add("show");
+}
+
+function isJuzComplete(n){
+  for(let i=1;i<=NEW_DAYS;i++){ if(!isDone("j"+n+"-new-"+i)) return false; }
+  for(let i=1;i<=CONS_DAYS;i++){ if(!isDone("j"+n+"-cons-"+i)) return false; }
+  return true;
+}
+
+function isSurahComplete(s){
+  for(let i=1;i<=s.pages;i++){ if(!isDone("sur"+s.n+"-new-"+i)) return false; }
+  return true;
+}
+
+function checkCelebrations(){
+  let msgToShow = null;
+  const totalDays = planMode === "surah" ? TOTAL_DAYS_SURAH : TOTAL_DAYS_JUZ;
+  const groups = planMode === "surah" ? surahGroups : stages;
+  const counter = planMode === "surah" ? countSurahGroupDone : countStageDone;
+
+  // Priority 1: entire plan complete
+  let grandDone = 0;
+  groups.forEach(g=> grandDone += counter(g).done);
+  const {done: fDone, total: fTotal} = countFinalDone();
+  grandDone += fDone;
+  const allFlag = "celeb-all-"+planMode;
+  if(grandDone===totalDays && !state[allFlag]){
+    state[allFlag] = true;
+    msgToShow = "مبارك لك حفظ كتاب الله ونفع الله بك🤲🏻✨";
+  }
+
+  // Priority 2: a group/stage or the final stage complete
+  groups.forEach(g=>{
+    const {done,total} = counter(g);
+    const flagKey = "celeb-"+g.id;
+    if(total>0 && done===total && !state[flagKey]){
+      state[flagKey] = true;
+      if(!msgToShow) msgToShow = "ما شاء الله قد أتممت المرحلة✨\nثبّتك الله 🤲🏻";
+    }
+  });
+  if(fTotal>0 && fDone===fTotal && !state["celeb-sf"]){
+    state["celeb-sf"] = true;
+    if(!msgToShow) msgToShow = "ما شاء الله قد أتممت المرحلة✨\nثبّتك الله 🤲🏻";
+  }
+
+  // Priority 3: a single juz or surah fully memorized + consolidated
+  if(planMode === "surah"){
+    surahList.filter(s=> s.n <= 81).forEach(s=>{
+      const flagKey = "celeb-sur-"+s.n;
+      if(isSurahComplete(s) && !state[flagKey]){
+        state[flagKey] = true;
+        if(!msgToShow) msgToShow = "ما شاء الله لقد أتممت حفظ سورة✨\nثبّتك الله وبارك في همّتك🤲🏻";
+      }
+    });
+  } else {
+    juzList.forEach(j=>{
+      const flagKey = "celeb-juz-"+j.n;
+      if(isJuzComplete(j.n) && !state[flagKey]){
+        state[flagKey] = true;
+        if(!msgToShow) msgToShow = "ما شاء الله لقد أتممت حفظ جزء✨\nثبّتك الله وبارك في همّتك🤲🏻";
+      }
+    });
+  }
+
+  if(msgToShow){ showCelebration(msgToShow); saveState(); }
+}
+
+// Silently mark any already-complete groups as celebrated on first load
+// (so re-opening the app doesn't pop congratulation messages for old progress)
+(function primeCelebrationFlags(){
+  let changed = false;
+
+  stages.forEach(stage=>{
+    const {done,total} = countStageDone(stage);
+    const flagKey = "celeb-"+stage.id;
+    if(total>0 && done===total && !state[flagKey]){ state[flagKey]=true; changed=true; }
+  });
+  surahGroups.forEach(group=>{
+    const {done,total} = countSurahGroupDone(group);
+    const flagKey = "celeb-"+group.id;
+    if(total>0 && done===total && !state[flagKey]){ state[flagKey]=true; changed=true; }
+  });
+
+  const {done: fDone, total: fTotal} = countFinalDone();
+  if(fTotal>0 && fDone===fTotal && !state["celeb-sf"]){ state["celeb-sf"]=true; changed=true; }
+
+  let grandDoneJuz = 0;
+  stages.forEach(stage=> grandDoneJuz += countStageDone(stage).done);
+  grandDoneJuz += fDone;
+  if(grandDoneJuz===TOTAL_DAYS_JUZ && !state["celeb-all-juz"]){ state["celeb-all-juz"]=true; changed=true; }
+
+  let grandDoneSurah = 0;
+  surahGroups.forEach(group=> grandDoneSurah += countSurahGroupDone(group).done);
+  grandDoneSurah += fDone;
+  if(grandDoneSurah===TOTAL_DAYS_SURAH && !state["celeb-all-surah"]){ state["celeb-all-surah"]=true; changed=true; }
+
+  juzList.forEach(j=>{
+    const flagKey = "celeb-juz-"+j.n;
+    if(isJuzComplete(j.n) && !state[flagKey]){ state[flagKey]=true; changed=true; }
+  });
+  surahList.filter(s=> s.n <= 81).forEach(s=>{
+    const flagKey = "celeb-sur-"+s.n;
+    if(isSurahComplete(s) && !state[flagKey]){ state[flagKey]=true; changed=true; }
+  });
+
+  if(changed) saveState();
+})();
+
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  if(confirm("هل أنت متأكد من إعادة تعيين كل التقدّم؟ لا يمكن التراجع عن هذا.")){
+    state = {};
+    saveState();
+    location.reload();
+  }
+});
+
+/* ============ DAILY REMINDER ============ */
+const REMINDER_KEY = "hifz_reminder_settings_v1";
+let reminderSettings = { enabled:false, time:"20:00", lastFired:null };
+try{
+  const saved = JSON.parse(localStorage.getItem(REMINDER_KEY));
+  if(saved) reminderSettings = saved;
+}catch(e){}
+
+const timeInput = document.getElementById("reminderTime");
+const toggleBtn = document.getElementById("reminderToggleBtn");
+const statusEl = document.getElementById("reminderStatus");
+
+timeInput.value = reminderSettings.time;
+
+function saveReminderSettings(){
+  localStorage.setItem(REMINDER_KEY, JSON.stringify(reminderSettings));
+}
+
+function renderReminderUI(){
+  if(reminderSettings.enabled){
+    toggleBtn.textContent = "إيقاف التذكير";
+    toggleBtn.classList.remove("off");
+    statusEl.textContent = `مفعّل — سيصلك تذكير يوميًا الساعة ${reminderSettings.time} (طالما التطبيق مفتوح أو يعمل في الخلفية).`;
+  } else {
+    toggleBtn.textContent = "تفعيل التذكير";
+    toggleBtn.classList.add("off");
+    statusEl.textContent = "التذكير غير مفعّل حاليًا.";
+  }
+}
+renderReminderUI();
+
+timeInput.addEventListener("change", ()=>{
+  reminderSettings.time = timeInput.value;
+  saveReminderSettings();
+});
+
+toggleBtn.addEventListener("click", async ()=>{
+  if(!reminderSettings.enabled){
+    if(!("Notification" in window)){
+      alert("هذا المتصفح لا يدعم الإشعارات.");
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if(perm !== "granted"){
+      alert("لن تصلك تذكيرات لأن الإذن لم يُمنح.");
+      return;
+    }
+    reminderSettings.enabled = true;
+  } else {
+    reminderSettings.enabled = false;
+  }
+  saveReminderSettings();
+  renderReminderUI();
+});
+
+function fireReminderIfDue(){
+  if(!reminderSettings.enabled) return;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,"0");
+  const mm = String(now.getMinutes()).padStart(2,"0");
+  const nowStr = `${hh}:${mm}`;
+  const todayStr = now.toDateString();
+
+  if(nowStr === reminderSettings.time && reminderSettings.lastFired !== todayStr){
+    reminderSettings.lastFired = todayStr;
+    saveReminderSettings();
+    const body = "حان وقت ورد اليوم من خطة حفظ القرآن الكريم 📖";
+    if('serviceWorker' in navigator && navigator.serviceWorker.ready){
+      navigator.serviceWorker.ready.then(reg=>{
+        reg.showNotification("تذكير الحفظ اليومي", {
+          body, icon:"icon-192.png", badge:"icon-192.png", tag:"hifz-daily"
+        });
+      });
+    } else if(Notification.permission === "granted"){
+      new Notification("تذكير الحفظ اليومي", { body, icon:"icon-192.png" });
+    }
+  }
+}
+setInterval(fireReminderIfDue, 30000);
+fireReminderIfDue();
+
+/* ============ PWA REGISTER ============ */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

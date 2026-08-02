@@ -1,0 +1,27 @@
+{
+  "name": "خطّة لحفظ القرآن",
+  "short_name": "خطّة لحفظ القرآن",
+  "description": "خطة عملية لحفظ القرآن الكريم كاملاً في قرابة سنتين، مع متابعة يومية للحفظ والتثبيت والمراجعة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f0e0",
+  "theme_color": "#0d5c46",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
